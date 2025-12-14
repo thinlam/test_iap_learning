@@ -10,7 +10,16 @@ class IapPage extends StatelessWidget {
     final iap = context.watch<IapProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('IAP Example')),
+      appBar: AppBar(
+        title: const Text('IAP Example'),
+        actions: [
+          // ✅ RESET BUTTON ĐÚNG CHỖ
+          TextButton(
+            onPressed: () => context.read<IapProvider>().resetPremium(),
+            child: const Text('RESET', style: TextStyle(color: Colors.white)),
+          ),
+        ],
+      ),
       body: iap.loading
           ? const Center(child: CircularProgressIndicator())
           : Column(
@@ -82,7 +91,7 @@ class IapPage extends StatelessWidget {
 
               await iap.buy(product);
 
-              // THÔNG BÁO MOCK SUCCESS
+              // ✅ MOCK SUCCESS
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
                   content: Text('MOCK PURCHASE SUCCESS'),
